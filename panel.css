@@ -1,0 +1,248 @@
+/* Voice Helper panel - light theme, fixed bottom-right */
+#vh-panel {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 280px;
+  background: #ffffff;
+  border: 1px solid #e4e6eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1c1e21;
+  z-index: 2147483647;
+  overflow: hidden;
+  user-select: none;
+}
+
+#vh-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #f5f6f7;
+  border-bottom: 1px solid #e4e6eb;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+#vh-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#vh-title-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #42b72a;
+}
+
+#vh-close {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #606770;
+  padding: 0;
+  line-height: 1;
+}
+
+#vh-close:hover {
+  color: #1c1e21;
+}
+
+#vh-body {
+  padding: 14px;
+  font-size: 13px;
+  color: #606770;
+  text-align: center;
+}
+
+/* Record button */
+#vh-record-btn {
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #1877f2;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+#vh-record-btn:hover {
+  background: #166fe5;
+}
+
+#vh-record-btn.recording {
+  background: #e41e3f;
+}
+
+#vh-record-btn.recording:hover {
+  background: #c91a37;
+}
+
+#vh-mic-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: inline-block;
+}
+
+#vh-record-btn.recording #vh-mic-dot {
+  animation: vh-pulse 1s infinite;
+}
+
+@keyframes vh-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+#vh-timer {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #1c1e21;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+#vh-status {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #8a8d91;
+  min-height: 14px;
+}
+
+/* Settings rows */
+.vh-settings {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e4e6eb;
+}
+
+.vh-setting-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 12px;
+  color: #1c1e21;
+}
+
+.vh-setting-label {
+  font-weight: 500;
+}
+
+/* Toggle switch */
+.vh-toggle {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  background: #bec3c9;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.vh-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.vh-toggle.on {
+  background: #1877f2;
+}
+
+.vh-toggle.on::after {
+  transform: translateX(16px);
+}
+
+/* Speed select */
+#vh-speed {
+  padding: 4px 8px;
+  border: 1px solid #d0d3d8;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1c1e21;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+  font-family: inherit;
+}
+
+#vh-speed:focus {
+  border-color: #1877f2;
+}
+
+/* Action buttons row (send + reset) */
+.vh-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+#vh-send-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #42b72a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  display: none;
+}
+
+#vh-send-btn:hover:not(:disabled) {
+  background: #36a420;
+}
+
+#vh-send-btn:disabled {
+  background: #bec3c9;
+  cursor: not-allowed;
+}
+
+#vh-send-btn.show {
+  display: block;
+}
+
+#vh-reset-btn {
+  width: 36px;
+  padding: 9px 0;
+  border: 1px solid #d0d3d8;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #606770;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  line-height: 1;
+}
+
+#vh-reset-btn:hover {
+  background: #f5f6f7;
+  color: #1c1e21;
+}
+
+#vh-reset-btn.full-width {
+  width: 100%;
+}
